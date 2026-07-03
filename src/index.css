@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600;700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-putty: #c4c3b6;
+  --color-ink: #000000;
+  --color-bone: #e7e5e4;
+  --color-chalk: #ebebeb;
+  --color-vellum: #dfdcd5;
+  --color-graphite: #595855;
+  --color-ash: #808080;
+  --color-paper: #ffffff;
+
+  /* Typography */
+  --font-davinci: 'Playfair Display', serif;
+  --font-helvetica-now: 'Inter', sans-serif;
+  --font-merriweather: 'Merriweather', serif;
+
+  /* Typography — Scale & Leading */
+  --text-body-sm: 15px;
+  --leading-body-sm: 1.5;
+  --text-subheading: 22px;
+  --leading-subheading: 1.33;
+  --tracking-subheading: -0.11px;
+  --text-heading-sm: 26px;
+  --leading-heading-sm: 1.33;
+  --tracking-heading-sm: -0.13px;
+  --text-heading: 43px;
+  --leading-heading: 1.1;
+  --tracking-heading: -0.215px;
+  --text-heading-lg: 52px;
+  --leading-heading-lg: 1;
+  --tracking-heading-lg: -0.47px;
+  --text-display: 374px;
+  --leading-display: 0.84;
+  --tracking-display: -3.37px;
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-52: 52px;
+  --spacing-60: 60px;
+  --spacing-96: 96px;
+  --spacing-168: 168px;
+
+  /* Border Radius */
+  --radius-sm: 2px;
+  --radius-lg: 9px;
+  --radius-3xl: 28.8px;
+}
+
+/* Custom properties for direct CSS use if needed */
+:root {
+  --color-putty: #c4c3b6;
+  --color-ink: #000000;
+  --color-bone: #e7e5e4;
+  --color-chalk: #ebebeb;
+  --color-vellum: #dfdcd5;
+  --color-graphite: #595855;
+  --color-ash: #808080;
+  --color-paper: #ffffff;
+
+  --font-davinci: 'Playfair Display', serif;
+  --font-helvetica-now: 'Inter', sans-serif;
+  
+  /* Layout gaps */
+  --section-gap: 80px;
+  --card-padding: 24px;
+  --element-gap: 6px;
+}
+
+/* Base resets & resets specific to the design system */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-putty);
+  color: var(--color-ink);
+  font-family: var(--font-helvetica-now);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Notched corner utility classes using CSS clip-path */
+.notched-card {
+  position: relative;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  clip-path: polygon(
+    12px 0%, 
+    calc(100% - 12px) 0%, 
+    100% 12px, 
+    100% calc(100% - 12px), 
+    calc(100% - 12px) 100%, 
+    12px 100%, 
+    0% calc(100% - 12px), 
+    0% 12px
+  );
+}
+
+.notched-card::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: var(--color-ink);
+  z-index: -1;
+  clip-path: polygon(
+    11px 0%, 
+    calc(100% - 11px) 0%, 
+    100% 11px, 
+    100% calc(100% - 11px), 
+    calc(100% - 11px) 100%, 
+    11px 100%, 
+    0% calc(100% - 11px), 
+    0% 11px
+  );
+}
+
+/* Smooth transitions */
+.smooth-transition {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Apple-style Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+}
+
+.glass-panel-dark {
+  background: rgba(10, 10, 10, 0.45);
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Interactive Content Highlights */
+.highlight-glow {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.highlight-glow:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.highlight-glow-dark:hover {
+  border-color: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Tech circuit grid background helper */
+.tech-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+}
+
+.tech-grid-pattern-dark {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+}
+
+/* Merriweather Font Setup for Small/Utility Text */
+.merriweather-small {
+  font-family: "Merriweather", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Grayscale filters by default (Dim Theme) */
+.app-container img {
+  filter: grayscale(100%) brightness(0.7) contrast(1.1);
+  transition: filter 1.2s cubic-bezier(0.16, 1, 0.3, 1), brightness 1.2s, contrast 1.2s, transform 0.5s;
+}
+
+.app-container.is-colorful img {
+  filter: grayscale(0%) brightness(1) contrast(1);
+}
+
+/* Background gradient shifts when colorful */
+.app-container {
+  transition: background-color 1.2s ease, color 1.2s ease;
+}
+
+.app-container.is-colorful {
+  /* Subtle colorful overlay changes */
+}
+
+/* Tech badge dots styling - grey when dim, full colors when colorful */
+.tech-badge-dot {
+  transition: background-color 1.2s ease, box-shadow 1.2s ease;
+}
+
+.app-container:not(.is-colorful) .tech-badge-dot {
+  background-color: var(--color-graphite) !important;
+  box-shadow: none !important;
+}
+
+/* Hover highlights change in colorful mode */
+.app-container.is-colorful .highlight-glow:hover {
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
+}
+
+.app-container.is-colorful .highlight-glow-dark:hover {
+  border-color: rgba(249, 115, 22, 0.4);
+  box-shadow: 0 0 25px rgba(249, 115, 22, 0.15);
+}
+
+
+
