@@ -138,19 +138,21 @@ body {
 
 /* Apple-style Glassmorphism */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.18), 
+              0 4px 12px 0 rgba(255, 255, 255, 0.4) inset;
 }
 
 .glass-panel-dark {
-  background: rgba(10, 10, 10, 0.45);
-  backdrop-filter: blur(25px) saturate(160%);
-  -webkit-backdrop-filter: blur(25px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.25);
+  background: rgba(12, 12, 12, 0.65);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75),
+              0 1px 4px 0 rgba(255, 255, 255, 0.1) inset;
 }
 
 /* Interactive Content Highlights */
@@ -160,15 +162,17 @@ body {
 }
 
 .highlight-glow:hover {
-  border-color: rgba(255, 255, 255, 0.6);
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
-  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 25px 65px -10px rgba(0, 0, 0, 0.8),
+              0 0 30px rgba(255, 255, 255, 0.25);
+  transform: translateY(-5px);
 }
 
 .highlight-glow-dark:hover {
-  border-color: rgba(0, 0, 0, 0.6);
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
-  transform: translateY(-2px);
+  border-color: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.25),
+              0 0 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
 }
 
 /* Tech circuit grid background helper */
@@ -232,6 +236,531 @@ body {
 .app-container.is-colorful .highlight-glow-dark:hover {
   border-color: rgba(249, 115, 22, 0.4);
   box-shadow: 0 0 25px rgba(249, 115, 22, 0.15);
+}
+
+/* ============================================
+   WELCOME OVERLAY - Dim intro + Ripple Reveal
+   ============================================ */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: opacity 0.6s ease;
+}
+
+.welcome-overlay.is-revealing {
+  pointer-events: none;
+}
+
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  z-index: 10;
+  animation: welcomeFadeIn 1.2s ease-out both;
+}
+
+.welcome-glow-orb {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(97, 218, 251, 0.15) 0%, transparent 70%);
+  filter: blur(30px);
+  position: absolute;
+  animation: orbPulse 3s ease-in-out infinite;
+}
+
+.welcome-label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 700;
+}
+
+.welcome-title {
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 500;
+  color: white;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.welcome-title-accent {
+  font-style: italic;
+  font-weight: 300;
+  background: linear-gradient(135deg, #61dafb, #a855f7, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcome-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+
+.welcome-cursor {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(97, 218, 251, 0.6);
+  animation: cursorPulse 2s ease-in-out infinite;
+}
+
+@keyframes welcomeFadeIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+@keyframes cursorPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Water-drop ripple rings */
+.ripple-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ripple-ring {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(97, 218, 251, 0.6);
+  box-shadow: 0 0 30px rgba(97, 218, 251, 0.2), inset 0 0 30px rgba(97, 218, 251, 0.1);
+}
+
+.ripple-ring-1 {
+  animation: rippleExpand 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ripple-ring-2 {
+  animation: rippleExpand 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.2), inset 0 0 30px rgba(168, 85, 247, 0.1);
+}
+
+.ripple-ring-3 {
+  animation: rippleExpand 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+  border-color: rgba(249, 115, 22, 0.4);
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.2), inset 0 0 30px rgba(249, 115, 22, 0.1);
+}
+
+.ripple-ring-4 {
+  animation: rippleExpand 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+@keyframes rippleExpand {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+    border-width: 3px;
+  }
+  100% {
+    width: 300vmax;
+    height: 300vmax;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.welcome-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--ripple-x) var(--ripple-y),
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 50%
+  );
+  animation: flashFade 1.8s ease-out forwards;
+  z-index: 4;
+}
+
+@keyframes flashFade {
+  0% { opacity: 1; }
+  30% { opacity: 0.6; }
+  100% { opacity: 0; }
+}
+
+/* ============================================
+   SKILLS SECTION - Full viewport
+   ============================================ */
+.skills-section {
+  min-height: 100vh;
+  padding: 120px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--color-graphite);
+  width: 100%;
+}
+
+/* Category */
+.skill-category {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skill-category-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.skill-category-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.skill-category-title {
+  font-size: 24px;
+  font-weight: 500;
+  color: white;
+  letter-spacing: -0.02em;
+}
+
+.skill-category-subtitle {
+  font-size: 11px;
+  color: var(--color-ash);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+/* Skills card grid */
+.skill-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .skill-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Individual 3D Skill Card */
+.skill-card-3d {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 16px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: default;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.skill-card-3d:hover {
+  border-color: var(--skill-color, rgba(255, 255, 255, 0.2));
+  box-shadow: 0 0 30px var(--skill-glow, rgba(255, 255, 255, 0.1)),
+              0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Glow that follows mouse */
+.skill-card-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    var(--skill-glow, rgba(255, 255, 255, 0.08)) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skill-card-3d:hover .skill-card-glow {
+  opacity: 1;
+}
+
+.skill-card-icon {
+  font-size: 32px;
+  z-index: 1;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.skill-card-3d:hover .skill-card-icon {
+  transform: translateY(-4px) scale(1.15);
+  filter: drop-shadow(0 0 8px var(--skill-glow, rgba(255,255,255,0.3)));
+}
+
+.skill-card-name {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.8);
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.skill-card-3d:hover .skill-card-name {
+  color: white;
+}
+
+.skill-card-accent {
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-card-3d:hover .skill-card-accent {
+  opacity: 1;
+}
+
+/* ============================================
+   EXPANDED PAGE WIDTH & CONTENT DENSITY
+   ============================================ */
+
+/* Make sections fill full width and add more visual height */
+section {
+  max-width: 100%;
+}
+
+/* Give the app a wider feel */
+.app-container {
+  max-width: 100%;
+  width: 100%;
+}
+
+/* ============================================
+   REFLECTIVE HOVER SHADOWS & 3D TRANSFORMS
+   ============================================ */
+
+/* 1. Project Cards Glow Effect */
+.project-tilt-card {
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.project-tilt-card:hover {
+  background-color: rgba(15, 23, 42, 0.95) !important;
+  box-shadow: 0 30px 60px -15px rgba(6, 182, 212, 0.4), 
+              0 0 40px 5px rgba(6, 182, 212, 0.2), 
+              0 1px 4px rgba(255, 255, 255, 0.2) inset !important;
+  border-color: rgba(6, 182, 212, 0.6) !important;
+}
+
+/* 2. Development Workflow Timeline Cards */
+.experience-timeline-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform-style: preserve-3d;
+}
+
+.experience-timeline-card:hover {
+  transform: translateY(-8px) scale(1.02) perspective(1000px) rotateX(2deg) rotateY(-1deg);
+  box-shadow: 0 35px 70px -15px rgba(6, 182, 212, 0.35), 
+              0 0 30px rgba(6, 182, 212, 0.15) !important;
+  border-color: rgba(6, 182, 212, 0.5) !important;
+}
+
+.experience-timeline-card-purple:hover {
+  transform: translateY(-8px) scale(1.02) perspective(1000px) rotateX(2deg) rotateY(1deg);
+  box-shadow: 0 35px 70px -15px rgba(168, 85, 247, 0.35), 
+              0 0 30px rgba(168, 85, 247, 0.15) !important;
+  border-color: rgba(168, 85, 247, 0.5) !important;
+}
+
+.experience-timeline-card-orange:hover {
+  transform: translateY(-8px) scale(1.02) perspective(1000px) rotateX(2deg) rotateY(-1deg);
+  box-shadow: 0 35px 70px -15px rgba(249, 115, 22, 0.35), 
+              0 0 30px rgba(249, 115, 22, 0.15) !important;
+  border-color: rgba(249, 115, 22, 0.5) !important;
+}
+
+/* 3. Algorithmic Capabilities Cards */
+.algo-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform-style: preserve-3d;
+}
+
+.algo-card:hover {
+  transform: translateY(-8px) scale(1.03) perspective(1000px) rotateX(1deg) rotateY(-1deg);
+  box-shadow: 0 35px 70px -15px rgba(6, 182, 212, 0.4), 
+              0 0 45px rgba(6, 182, 212, 0.25) !important;
+  border-color: rgba(6, 182, 212, 0.6) !important;
+}
+
+.algo-card-orange:hover {
+  transform: translateY(-8px) scale(1.03) perspective(1000px) rotateX(1deg) rotateY(1deg);
+  box-shadow: 0 35px 70px -15px rgba(249, 115, 22, 0.4), 
+              0 0 45px rgba(249, 115, 22, 0.25) !important;
+  border-color: rgba(249, 115, 22, 0.6) !important;
+}
+
+/* 4. Academic Foundation Cards */
+.academic-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.academic-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 35px 70px -10px rgba(0, 0, 0, 0.2), 
+              0 0 35px rgba(6, 182, 212, 0.2) !important;
+  border-color: rgba(6, 182, 212, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.academic-card-orange:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 35px 70px -10px rgba(0, 0, 0, 0.2), 
+              0 0 35px rgba(249, 115, 22, 0.2) !important;
+  border-color: rgba(249, 115, 22, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.academic-card-amber:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 35px 70px -10px rgba(0, 0, 0, 0.2), 
+              0 0 35px rgba(245, 158, 11, 0.2) !important;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* ============================================
+   MONOGRAM LOGO & HEADER GLOW EFFECTS
+   ============================================ */
+
+.monogram-logo-container {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  padding: 1.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-ink);
+  transition: box-shadow 0.4s ease;
+}
+
+.monogram-logo-container::before {
+  content: '';
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  background: conic-gradient(
+    from 0deg,
+    #61dafb,
+    #a855f7,
+    #f97316,
+    #61dafb
+  );
+  animation: rotateBorder 3s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotateBorder {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.monogram-logo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0f172a; /* Dark premium slate */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-davinci);
+  font-size: 18px;
+  font-weight: 900;
+  z-index: 1;
+  text-shadow: 0 0 8px rgba(97, 218, 251, 0.6);
+  transition: text-shadow 0.3s ease;
+}
+
+/* Glowing text for Sarika N title */
+.header-title-glow {
+  background: linear-gradient(135deg, #000 0%, #333 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: text-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.app-container.is-colorful .header-title-glow {
+  background: linear-gradient(135deg, #000 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hover States */
+.group:hover .monogram-logo-container {
+  box-shadow: 0 0 20px rgba(97, 218, 251, 0.6), 
+              0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+.group:hover .monogram-logo-inner {
+  text-shadow: 0 0 15px rgba(97, 218, 251, 0.9), 
+               0 0 8px rgba(168, 85, 247, 0.8);
+}
+
+.group:hover .header-title-glow {
+  filter: drop-shadow(0 0 8px rgba(97, 218, 251, 0.4));
 }
 
 

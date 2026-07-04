@@ -1,135 +1,231 @@
 import React from 'react';
 
-// Custom icons to avoid Lucide React version compilation issues
-const BriefcaseIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-400"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+// Tech-themed icons
+const JavaIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f89820" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
 );
 
-const CalendarIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+const CodeIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+);
+
+const DatabaseIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+);
+
+const TimelineDot = ({ color = 'bg-cyan-500' }) => (
+  <div className="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-black border-4 border-zinc-800 flex items-center justify-center z-20">
+    <div className={`w-2 h-2 rounded-full ${color} animate-pulse`} />
+  </div>
 );
 
 export default function Experience({ isColorful }) {
+  // Java Full Stack Tech Groups
+  const backendTech = ['Java', 'JDBC', 'Servlets', 'JSP', 'Hibernate', 'Spring Boot', 'Spring Data JPA', 'Spring Security', 'Spring MVC', 'REST APIs'];
+  const frontendTech = ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Tailwind CSS', 'DOM Manipulation'];
+  const databaseTools = ['MySQL', 'Git & GitHub', 'Postman', 'VS Code', 'Database Indexing', 'SQL Tuning'];
+  const dsaTech = ['Arrays', 'Strings', 'Linked Lists', 'Stacks', 'Queues', 'Binary Trees', 'Binary Search Trees (BST)'];
+
   return (
     <section 
-      className="bg-black text-white py-28 px-6 md:px-12 flex flex-col items-center justify-center border-b border-[var(--color-graphite)] w-full tech-grid-pattern-dark relative"
+      className="bg-black text-white py-36 px-6 md:px-12 flex flex-col items-center justify-center border-b border-[var(--color-graphite)] w-full tech-grid-pattern-dark relative min-h-screen"
       id="experience-section"
     >
-      {/* Background soft color glow when colorful */}
+      {/* Background glow */}
       {isColorful && (
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-cyan-500/5 blur-[150px] pointer-events-none" />
       )}
 
       {/* Section Header */}
-      <div className="w-full text-center max-w-4xl mb-16 z-10">
+      <div className="w-full text-center max-w-4xl mb-24 z-10">
         <span className="font-mono text-[9px] uppercase tracking-widest text-[var(--color-ash)] merriweather-small font-bold">
-          Section 03 • Engineering Milestones
+          Section 04 • Professional Development
         </span>
         <h2 className="font-davinci text-4xl md:text-7xl lg:text-[94px] font-medium leading-[0.84] tracking-[-0.85px] uppercase mt-2">
-          ENGINEERING WORKLOGS
+          DEVELOPMENT WORKFLOW
         </h2>
+        <p className="merriweather-small text-sm text-slate-400 mt-6 max-w-2xl mx-auto leading-relaxed">
+          Comprehensive internship training at Tap Academy, focusing deeply on Java Full-Stack architecture, enterprise backend frameworks, relational databases, and algorithmic problem solving.
+        </p>
       </div>
 
-      {/* Grid Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 w-full max-w-6xl items-stretch z-10">
+      {/* Timeline Layout */}
+      <div className="relative w-full max-w-6xl z-10 flex flex-col items-center">
         
-        {/* Left Card: Timeline/Internship Info - Glassmorphism design with modern colors */}
-        <div className="glass-panel-dark p-8 flex flex-col gap-6 rounded-2xl border border-white/10 hover:border-cyan-500/30 transition-all duration-300 highlight-glow">
-          <div className="flex justify-between items-start border-b border-white/10 pb-4">
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center gap-2">
-                <BriefcaseIcon />
-                <h3 className="font-davinci text-2xl font-medium text-white tracking-tight">
-                  Full Stack Intern
-                </h3>
+        {/* Central Vertical Line */}
+        <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-500/80 via-purple-500/50 to-orange-500/80 hidden md:block" />
+
+        {/* Timeline Row 1: Java Full Stack Training */}
+        <div className="flex flex-col md:flex-row items-stretch w-full mb-16 relative">
+          {/* Timeline Dot */}
+          <div className="hidden md:block">
+            <TimelineDot color="bg-cyan-400" />
+          </div>
+
+          {/* Left Content Card: Tap Academy Internship */}
+          <div className="w-full md:w-1/2 pr-0 md:pr-16 flex justify-end">
+            <div className="glass-panel-dark p-8 rounded-2xl border border-white/10 w-full hover:border-cyan-500/40 transition-all duration-300 shadow-[0_0_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_35px_rgba(6,182,212,0.15)] flex flex-col justify-between experience-timeline-card">
+              <div>
+                <div className="flex justify-between items-start border-b border-white/10 pb-4 mb-5">
+                  <div>
+                    <h3 className="font-davinci text-2xl font-medium text-white tracking-tight">
+                      Java Full Stack Intern
+                    </h3>
+                    <p className="font-mono text-xs text-cyan-400 font-bold tracking-wider mt-1 uppercase">
+                      Tap Academy, Bangalore
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 px-3 py-1.5 rounded-full merriweather-small font-bold">
+                    Feb 2026 – Present
+                  </span>
+                </div>
+
+                <p className="merriweather-small text-xs font-light text-slate-300 leading-relaxed mb-6">
+                  Immersive engineering internship program focused on building enterprise-grade Java web applications. Mastered model-view-controller designs, object-relational mapping patterns, stateless API design, and database optimizations.
+                </p>
+
+                <div className="flex flex-col gap-4 mt-2">
+                  <div className="flex items-center gap-2">
+                    <JavaIcon />
+                    <span className="font-davinci text-sm font-bold text-white uppercase tracking-wider">Enterprise Backend Development</span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed -mt-2">
+                    Built stateless APIs, database queries, and secured endpoints using Java and Spring Boot.
+                  </p>
+                </div>
               </div>
-              <p className="font-mono text-xs text-cyan-400 font-bold tracking-wider">
-                TAP ACADEMY
-              </p>
-            </div>
-            <div className="flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1 rounded-full text-[10px] font-mono merriweather-small">
-              <CalendarIcon />
-              <span>Feb 2026 – Present</span>
+
+              <div className="pt-6 mt-6 border-t border-white/10 flex justify-between items-center text-zinc-500 font-mono text-[9px]">
+                <span>FOCUS: ENTERPRISE JAVA</span>
+                <span>STATUS: ACTIVE INTERN</span>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 font-light text-[var(--color-bone)] leading-relaxed merriweather-small text-xs">
-            <p>
-              Collaborating in an active Scrum workspace to develop, test, and ship full-stack web applications. Writing optimized relational queries and backend algorithms using Java and Spring Boot.
-            </p>
-            
-            <div className="flex flex-col gap-3 mt-2">
-              <h4 className="font-davinci text-sm font-semibold text-white uppercase tracking-wider">Key Contributions</h4>
-              <ul className="list-disc pl-5 flex flex-col gap-2 text-[11px] text-slate-300">
-                <li>
-                  <span className="font-bold text-white">API Integration:</span> Created secure, stateless JSON REST endpoints for catalog transactions and e-learning tracking.
-                </li>
-                <li>
-                  <span className="font-bold text-white">Postman Validations:</span> Built rigorous test collections to validate JSON schemes and response codes.
-                </li>
-                <li>
-                  <span className="font-bold text-white">Database Optimization:</span> Tuned complex SQL joins and indexed MySQL tables to reduce search response latency.
-                </li>
-              </ul>
+          {/* Right Empty Space for Desktop */}
+          <div className="w-full md:w-1/2 pl-0 md:pl-16 hidden md:block" />
+        </div>
+
+        {/* Timeline Row 2: Technologies Acquired */}
+        <div className="flex flex-col md:flex-row items-stretch w-full mb-16 relative">
+          {/* Timeline Dot */}
+          <div className="hidden md:block">
+            <TimelineDot color="bg-purple-400" />
+          </div>
+
+          {/* Left Empty Space for Desktop */}
+          <div className="w-full md:w-1/2 pr-0 md:pr-16 hidden md:block" />
+
+          {/* Right Content Card: Technology Groups */}
+          <div className="w-full md:w-1/2 pl-0 md:pl-16">
+            <div className="glass-panel-dark p-8 rounded-2xl border border-white/10 w-full hover:border-purple-500/40 transition-all duration-300 shadow-[0_0_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_35px_rgba(168,85,247,0.15)] experience-timeline-card experience-timeline-card-purple">
+              <div className="border-b border-white/10 pb-4 mb-5">
+                <h3 className="font-davinci text-2xl font-medium text-white tracking-tight">
+                  Technologies Learned
+                </h3>
+                <p className="font-mono text-xs text-purple-400 font-bold tracking-wider mt-1 uppercase">
+                  Curriculum &amp; Hands-on Stack
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-5 merriweather-small text-xs">
+                <div>
+                  <h4 className="text-[10px] text-cyan-400 uppercase tracking-widest font-mono font-bold mb-2">Backend Engineering</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {backendTech.map((tech, idx) => (
+                      <span key={idx} className="bg-zinc-900 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md text-[10px] font-mono">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-[10px] text-orange-400 uppercase tracking-widest font-mono font-bold mb-2">Frontend visualizer</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {frontendTech.map((tech, idx) => (
+                      <span key={idx} className="bg-zinc-900 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md text-[10px] font-mono">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-[10px] text-purple-400 uppercase tracking-widest font-mono font-bold mb-2">Databases &amp; Operations</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {databaseTools.map((tech, idx) => (
+                      <span key={idx} className="bg-zinc-900 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md text-[10px] font-mono">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Right Card: Core Technical Focus - Glassmorphism design with modern colors */}
-        <div className="glass-panel-dark p-8 flex flex-col justify-between rounded-2xl border border-white/10 hover:border-orange-500/30 transition-all duration-300 highlight-glow-dark">
-          <div className="flex flex-col gap-6">
-            <div className="border-b border-white/10 pb-4">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-[var(--color-ash)] font-bold">
-                Methodology &amp; Standards
-              </span>
-              <h3 className="font-davinci text-2xl font-medium mt-1 text-white tracking-tight">
-                ARCHITECTURAL FOCUS
-              </h3>
-            </div>
+        {/* Timeline Row 3: DSA Focus */}
+        <div className="flex flex-col md:flex-row items-stretch w-full relative">
+          {/* Timeline Dot */}
+          <div className="hidden md:block">
+            <TimelineDot color="bg-orange-400" />
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 merriweather-small text-xs">
-              <div className="bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">
-                <span className="font-mono text-[9px] text-orange-400 font-bold uppercase block mb-1">
-                  01 // REST Architectural Style
-                </span>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  Focusing on stateless client-server interfaces, clean resource representations, and standard HTTP response status codes.
+          {/* Left Content Card: DSA Curriculum */}
+          <div className="w-full md:w-1/2 pr-0 md:pr-16 flex justify-end">
+            <div className="glass-panel-dark p-8 rounded-2xl border border-white/10 w-full hover:border-orange-500/40 transition-all duration-300 shadow-[0_0_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_35px_rgba(249,115,22,0.15)] flex flex-col justify-between experience-timeline-card experience-timeline-card-orange">
+              <div>
+                <div className="flex justify-between items-start border-b border-white/10 pb-4 mb-5">
+                  <div>
+                    <h3 className="font-davinci text-2xl font-medium text-white tracking-tight">
+                      Data Structures &amp; Algorithms
+                    </h3>
+                    <p className="font-mono text-xs text-orange-400 font-bold tracking-wider mt-1 uppercase">
+                      Problem Solving Core
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-mono bg-orange-500/10 border border-orange-500/20 text-orange-400 px-3 py-1.5 rounded-full merriweather-small font-bold">
+                    Core Curriculum
+                  </span>
+                </div>
+
+                <p className="merriweather-small text-xs font-light text-slate-300 leading-relaxed mb-5">
+                  Trained rigorously in fundamental data structures to build efficient algorithmic solution models and analyze runtime complexity (Big O).
                 </p>
+
+                <div>
+                  <h4 className="text-[10px] text-orange-400 uppercase tracking-widest font-mono font-bold mb-2.5">Key Data Structures Taught</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {dsaTech.map((tech, idx) => (
+                      <span key={idx} className="bg-zinc-900 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md text-[10px] font-mono">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-4 mt-6">
+                  <div className="flex items-center gap-2">
+                    <CodeIcon />
+                    <span className="font-davinci text-sm font-bold text-white uppercase tracking-wider">Algorithmic Achievements</span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed -mt-2">
+                    Solved 300+ LeetCode problems and completed 1000+ programming assignments on the training portal.
+                  </p>
+                </div>
               </div>
 
-              <div className="bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">
-                <span className="font-mono text-[9px] text-cyan-400 font-bold uppercase block mb-1">
-                  02 // Relational Modeling
-                </span>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  Designing scalable schemas with strict primary/foreign key mappings, indexing profiles, and transaction rollbacks.
-                </p>
-              </div>
-
-              <div className="bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">
-                <span className="font-mono text-[9px] text-green-400 font-bold uppercase block mb-1">
-                  03 // Object Relational Mapping
-                </span>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  Leveraging Hibernate/JPA frameworks for clean POJO mapping, entity mappings, and automated query creations.
-                </p>
-              </div>
-
-              <div className="bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">
-                <span className="font-mono text-[9px] text-purple-400 font-bold uppercase block mb-1">
-                  04 // Responsive Visuals
-                </span>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  Developing stateful frontend layers in React, maintaining component reusability, and implementing modern style standards.
-                </p>
+              <div className="pt-6 mt-6 border-t border-white/10 flex justify-between items-center text-zinc-500 font-mono text-[9px]">
+                <span>FOCUS: DSA &amp; LOGIC</span>
+                <span>VERIFIED: COMPLETE</span>
               </div>
             </div>
           </div>
 
-          <div className="pt-6 border-t border-white/10 flex justify-between items-center text-[var(--color-ash)] font-mono text-[9px] merriweather-small">
-            <span>METHODOLOGY: AGILE SCRUM</span>
-            <span>VERIFIED: ACTIVE Intern</span>
-          </div>
+          {/* Right Empty Space for Desktop */}
+          <div className="w-full md:w-1/2 pl-0 md:pl-16 hidden md:block" />
         </div>
 
       </div>

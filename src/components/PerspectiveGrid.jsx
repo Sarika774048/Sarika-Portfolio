@@ -231,7 +231,7 @@ export default function PerspectiveGrid({ isColorful }) {
     >
       <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full" />
       <div className="absolute top-4 left-4 font-mono text-[9px] uppercase tracking-widest text-[var(--color-ash)]">
-        EXHIBIT 04: Perspective Study (Interactive Dodecahedron)
+        INTERACTIVE 3D: Geometric Engine (Icosahedron)
       </div>
       <div className="absolute bottom-4 right-4 font-mono text-[9px] text-[var(--color-ash)]">
         [CLICK & DRAG TO ROTATE]

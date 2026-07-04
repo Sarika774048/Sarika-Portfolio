@@ -21,12 +21,9 @@ export default function Footer() {
   return (
     <footer className="bg-[var(--color-chalk)] py-16 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center border-t border-[var(--color-vellum)] gap-8 w-full">
       <div className="flex flex-col gap-2 text-center md:text-left">
-        <div className="font-davinci text-xl font-medium tracking-tight">
+        <div className="font-davinci text-2xl font-bold tracking-widest bg-gradient-to-r from-black via-neutral-700 to-black bg-clip-text text-transparent uppercase">
           Sarika N • Developer Portfolio
         </div>
-        <p className="text-[10px] text-[var(--color-graphite)] uppercase tracking-wider merriweather-small font-bold">
-          Designed and Developed in Bangalore, India
-        </p>
       </div>
 
       {/* Contact Links - using Merriweather small font */}

@@ -22,7 +22,7 @@ export default function Hero({ onOpenResume }) {
       ref={heroRef}
       onMouseMove={handleHeroMouseMove}
       onMouseLeave={handleHeroMouseLeave}
-      className="relative flex flex-col lg:flex-row items-center justify-between pt-40 pb-16 px-6 md:px-16 lg:px-24 min-h-[90vh] w-full overflow-hidden border-b border-[var(--color-vellum)] bg-[var(--color-putty)] tech-grid-pattern gap-12"
+      className="relative flex flex-col lg:flex-row items-center justify-between pt-40 pb-16 px-6 md:px-16 lg:px-24 min-h-[90vh] w-full overflow-hidden border-b border-[var(--color-vellum)] bg-transparent tech-grid-pattern gap-12"
       id="hero-section"
     >
       {/* Shadow blend backdrop */}
@@ -30,28 +30,18 @@ export default function Hero({ onOpenResume }) {
 
       {/* Left Column: Details & Brand Wordmark */}
       <div className="flex flex-col items-start text-left max-w-xl gap-6 z-10 w-full lg:w-1/2">
-        <div className="glass-panel px-3 py-1.5 rounded-md flex items-center gap-2 border border-white/40 merriweather-small text-[9px] font-bold">
-          <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-          </span>
-          <span className="text-[var(--color-ink)]">
-            TAP ACADEMY FULL STACK INTERN
-          </span>
-        </div>
-        
         <h1 className="font-davinci text-4xl md:text-5xl lg:text-[52px] font-medium tracking-tight text-[var(--color-ink)] leading-none">
-          ENGINEERING APPLICATIONS <br />
-          <span className="italic font-light">for the</span> TECH REALM
+          JAVA FULL-STACK <br />
+          <span className="italic font-light">software</span> ENGINEER
         </h1>
 
         <p className="merriweather-small text-xs font-light text-[var(--color-graphite)] leading-relaxed">
-          Full Stack Developer specializing in Java microservices, React visual systems, and MySQL databases. Building high-performance software with clean mathematical proportions.
+          Specializing in robust backend systems with Spring Boot, modern database modeling using Hibernate, and highly interactive UI components built with React.
         </p>
 
         {/* Interactive Skills Highlight Capsules */}
-        <div className="flex flex-wrap gap-2 mt-2" id="hero-skills-group">
-          {["React.js", "Java", "Spring Boot", "MySQL", "JavaScript", "REST APIs", "DSA"].map((skill, index) => (
+        <div className="flex flex-wrap gap-2.5 mt-2" id="hero-skills-group">
+          {["React.js", "Java", "Spring Boot", "MySQL", "JavaScript", "REST APIs", "DSA", "Hibernate", "Spring Security", "Spring Data JPA"].map((skill, index) => (
             <SkillBadge key={index} name={skill} />
           ))}
         </div>

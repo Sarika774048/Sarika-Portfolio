@@ -94,43 +94,22 @@ export default function ContactForm({ isColorful }) {
           )}
         </div>
 
-        {/* Right Column: Global Edge Network description & 3D TechGlobe */}
-        <div className="w-full lg:w-1/2 flex flex-col gap-6 text-left relative">
+        {/* Right Column: Interactive TechGlobe */}
+        <div className="w-full lg:w-1/2 flex flex-col gap-6 text-left relative items-center lg:items-start">
           
-          <div className="glass-panel-dark border border-white/10 p-2.5 rounded-full flex items-center gap-2 w-fit merriweather-small text-[9px] font-bold">
-            <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse tech-badge-dot" />
-            <span className="text-slate-200">Global System Operational</span>
-          </div>
-
           <div className="flex flex-col gap-3">
             <h3 className="font-davinci text-4xl md:text-5xl font-medium tracking-tight leading-none text-white">
-              Global Edge <br />
-              <span className={isColorful ? 'text-cyan-400' : 'text-slate-300'}>Network</span>
+              Interactive <br />
+              <span className={isColorful ? 'text-cyan-400' : 'text-slate-300'}>Visualization</span>
             </h3>
             <p className="merriweather-small text-xs font-light text-slate-300 leading-relaxed max-w-lg">
-              Deployed across 150+ points of presence worldwide. Your data served from the nearest node in under 50ms. Drag the globe to explore.
+              Click and drag to rotate the interactive 3D nodes visualization.
             </p>
           </div>
 
           {/* Interactive TechGlobe Canvas */}
-          <div className="w-full">
+          <div className="w-full max-w-[400px]">
             <TechGlobe isColorful={isColorful} />
-          </div>
-
-          {/* Network Metrics Row */}
-          <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[var(--color-graphite)] merriweather-small text-[10px]">
-            <div>
-              <div className="text-2xl font-bold font-davinci text-white">150+</div>
-              <div className="text-[var(--color-ash)] uppercase tracking-wider font-bold mt-1">Edge Nodes</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold font-davinci text-white">&lt;50ms</div>
-              <div className="text-[var(--color-ash)] uppercase tracking-wider font-bold mt-1">Avg Latency</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold font-davinci text-white">99.99%</div>
-              <div className="text-[var(--color-ash)] uppercase tracking-wider font-bold mt-1">Uptime</div>
-            </div>
           </div>
 
         </div>

@@ -1,122 +1,117 @@
 import React from 'react';
 import PerspectiveGrid from './PerspectiveGrid';
-import SkillBadge from './SkillBadge';
 
 export default function Algorithms({ isColorful }) {
-  const coreLanguages = ["Java", "JavaScript", "HTML5 / CSS3"];
-  const frontendTech = ["React.js", "Tailwind CSS", "DOM"];
-  const backendTech = ["Spring Boot", "Hibernate", "REST APIs"];
-  const DBTools = ["MySQL", "Git & GitHub", "Postman"];
+  const dsaStructures = ["Arrays", "Strings", "HashMaps", "Linked Lists", "Stacks", "Queues", "Binary Trees", "BST"];
+  const dsaTechniques = ["Two Pointers", "Sliding Window", "Binary Search", "DFS / BFS", "Recursion", "Sorting"];
 
   return (
     <section 
-      className="bg-black text-white py-28 px-6 md:px-12 flex flex-col items-center justify-center border-b border-[var(--color-graphite)] w-full tech-grid-pattern-dark"
+      className="bg-black text-white py-36 px-6 md:px-12 flex flex-col items-center justify-center border-b border-[var(--color-graphite)] w-full tech-grid-pattern-dark min-h-screen"
       id="algorithms-section"
     >
       {/* Section Header */}
-      <div className="w-full text-center max-w-4xl mb-16">
-        <span className="font-mono text-[9px] uppercase tracking-widest text-[var(--color-ash)] merriweather-small font-bold">
-          Section 04 • Computational Logic
+      <div className="w-full text-center max-w-5xl mb-20">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--color-ash)] merriweather-small font-bold">
+          Section 06 • Computational Logic
         </span>
         <h2 className="font-davinci text-4xl md:text-7xl lg:text-[94px] font-medium leading-[0.84] tracking-[-0.85px] uppercase mt-2">
           ALGORITHMIC CAPABILITIES
         </h2>
+        <p className="merriweather-small text-sm text-slate-400 mt-6 max-w-2xl mx-auto leading-relaxed">
+          Trained in optimizing space and time complexity. Highlighting problem-solving proficiency across fundamental data structures and algorithmic designs.
+        </p>
       </div>
 
       {/* Grid Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 w-full max-w-6xl items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 w-full max-w-7xl items-stretch">
         
         {/* Column 1: Algorithmic Achievements */}
-        <div className="glass-panel-dark p-8 flex flex-col justify-between rounded-xl border border-white/10 highlight-glow merriweather-small text-xs">
-          <div className="flex flex-col gap-6">
+        <div className="glass-panel-dark p-8 md:p-10 flex flex-col justify-between rounded-2xl border border-white/10 hover:border-cyan-500/30 transition-all duration-300 shadow-[0_0_30px_rgba(0,0,0,0.6)] hover:shadow-[0_0_35px_rgba(6,182,212,0.1)] merriweather-small algo-card">
+          <div className="flex flex-col gap-8">
             <div className="border-b border-[var(--color-graphite)] pb-4">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-[var(--color-ash)] font-bold">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--color-ash)] font-bold">
                 Problem Solving Metrics
               </span>
-              <h3 className="font-davinci text-2xl font-medium mt-2 text-white">
+              <h3 className="font-davinci text-3xl font-medium mt-2 text-white">
                 LeetCode &amp; Portal
               </h3>
             </div>
 
-            <div className="flex flex-col gap-4 font-light text-[var(--color-bone)] leading-relaxed">
-              <p>
-                Actively training in computer science fundamentals: Data Structures, Algorithms, and logical design.
+            <div className="flex flex-col gap-6 text-sm font-light text-[var(--color-bone)] leading-relaxed">
+              <p className="text-slate-300">
+                Actively training in computer science fundamentals: analysis of algorithm complexities, space-time trade-offs, and logical system flows.
               </p>
               
-              <div className="flex flex-col gap-3 mt-2">
+              <div className="flex flex-col gap-4 mt-2">
                 <div className="flex justify-between items-center border-b border-white/5 pb-2">
-                  <span className="font-bold text-white">LeetCode Problems</span>
-                  <span className="font-mono text-cyan-400 font-bold">300+ Solved</span>
+                  <span className="font-bold text-white text-[13px]">LeetCode Problems</span>
+                  <span className="font-mono text-cyan-400 font-bold text-base">300+ Solved</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-white/5 pb-2">
-                  <span className="font-bold text-white">Tap Academy Portal</span>
-                  <span className="font-mono text-orange-400 font-bold">1000+ Challenges</span>
+                  <span className="font-bold text-white text-[13px]">Tap Academy Portal</span>
+                  <span className="font-mono text-orange-400 font-bold text-base">1000+ Challenges</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-white/5 pb-2">
-                  <span className="font-bold text-white">Key Fields</span>
-                  <span className="text-slate-300">Arrays, Strings, HashMaps, Sort/Search</span>
+                  <span className="font-bold text-white text-[13px]">Complexity Focus</span>
+                  <span className="text-slate-300 text-xs font-mono">O(N log N) / O(1) Space</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[var(--color-graphite)] flex justify-between items-center text-[var(--color-ash)] font-mono text-[9px]">
+          <div className="pt-6 mt-8 border-t border-[var(--color-graphite)] flex justify-between items-center text-[var(--color-ash)] font-mono text-[10px]">
             <span>ENGINE: LOGICAL SOLVER</span>
             <span>VERIFIED: ACTIVE</span>
           </div>
         </div>
 
         {/* Column 2: 3D Perspective Grid Component */}
-        <div className="flex flex-col justify-center items-center">
+        <div className="flex flex-col justify-center items-center w-full min-h-[380px]">
           <PerspectiveGrid isColorful={isColorful} />
         </div>
 
-        {/* Column 3: Skills Table (Technical Palette) */}
-        <div className="glass-panel-dark p-8 flex flex-col justify-between rounded-xl border border-white/10 highlight-glow merriweather-small text-xs">
-          <div className="flex flex-col gap-6">
+        {/* Column 3: Data Structures & Algorithms index */}
+        <div className="glass-panel-dark p-8 md:p-10 flex flex-col justify-between rounded-2xl border border-white/10 hover:border-orange-500/30 transition-all duration-300 shadow-[0_0_30px_rgba(0,0,0,0.6)] hover:shadow-[0_0_35px_rgba(249,115,22,0.1)] merriweather-small algo-card algo-card-orange">
+          <div className="flex flex-col gap-8">
             <div className="border-b border-[var(--color-graphite)] pb-4">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-[var(--color-ash)] font-bold">
-                Tech Stack Matrix
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--color-ash)] font-bold">
+                Logic Architecture
               </span>
-              <h3 className="font-davinci text-2xl font-medium mt-2 text-white">
-                Technical Palette
+              <h3 className="font-davinci text-3xl font-medium mt-2 text-white">
+                DSA Index
               </h3>
             </div>
 
-            {/* Skills Badges Grid */}
-            <div className="flex flex-col gap-4 text-[10px]">
+            {/* DSA structure details */}
+            <div className="flex flex-col gap-6 text-sm">
               <div>
-                <h4 className="text-[var(--color-ash)] uppercase tracking-wider mb-2 font-bold font-mono">Languages</h4>
+                <h4 className="text-[var(--color-ash)] uppercase tracking-wider mb-3 font-bold font-mono text-[10px]">Data Structures</h4>
                 <div className="flex flex-wrap gap-2">
-                  {coreLanguages.map((lang, idx) => (
-                    <SkillBadge key={idx} name={lang} />
+                  {dsaStructures.map((structure, idx) => (
+                    <span key={idx} className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-cyan-400 font-bold shadow-md">
+                      {structure}
+                    </span>
                   ))}
                 </div>
               </div>
               
               <div>
-                <h4 className="text-[var(--color-ash)] uppercase tracking-wider mb-2 font-bold font-mono">Frontend &amp; Backend</h4>
+                <h4 className="text-[var(--color-ash)] uppercase tracking-wider mb-3 font-bold font-mono text-[10px]">Algorithmic Patterns</h4>
                 <div className="flex flex-wrap gap-2">
-                  {frontendTech.concat(backendTech).map((tech, idx) => (
-                    <SkillBadge key={idx} name={tech} />
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h4 className="text-[var(--color-ash)] uppercase tracking-wider mb-2 font-bold font-mono">Databases &amp; Tools</h4>
-                <div className="flex flex-wrap gap-2">
-                  {DBTools.map((tool, idx) => (
-                    <SkillBadge key={idx} name={tool} />
+                  {dsaTechniques.map((pattern, idx) => (
+                    <span key={idx} className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-orange-400 font-bold shadow-md">
+                      {pattern}
+                    </span>
                   ))}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[var(--color-graphite)] flex justify-between items-center text-[var(--color-ash)] font-mono text-[9px]">
-            <span>TOTAL STACK ITEMS: 12</span>
-            <span>VERIFIED: ACTIVE</span>
+          <div className="pt-6 mt-8 border-t border-[var(--color-graphite)] flex justify-between items-center text-[var(--color-ash)] font-mono text-[10px]">
+            <span>VERIFIED SKILLSETS</span>
+            <span>ACTIVE SOLVER</span>
           </div>
         </div>
 
