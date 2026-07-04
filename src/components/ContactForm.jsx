@@ -16,7 +16,7 @@ export default function ContactForm({ isColorful }) {
 
   return (
     <section 
-      className="bg-black text-white py-28 px-6 md:px-12 flex flex-col items-center justify-center border-t border-[var(--color-graphite)] w-full tech-grid-pattern-dark relative"
+      className="bg-black/92 text-white py-28 px-6 md:px-12 flex flex-col items-center justify-center border-t border-[var(--color-graphite)] w-full tech-grid-pattern-dark relative"
       id="contact-section"
     >
       <div className="w-full max-w-6xl flex flex-col lg:flex-row gap-12 items-center justify-between z-10">

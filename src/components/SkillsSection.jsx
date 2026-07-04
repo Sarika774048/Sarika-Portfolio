@@ -244,7 +244,7 @@ export default function SkillsSection({ isColorful }) {
 
   return (
     <section
-      className="skills-section bg-black text-white tech-grid-pattern-dark relative overflow-hidden"
+      className="skills-section bg-black/92 text-white tech-grid-pattern-dark relative overflow-hidden"
       id="skills-section"
     >
       {/* Background ambient glows */}

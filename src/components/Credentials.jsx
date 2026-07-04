@@ -24,7 +24,7 @@ export default function Credentials() {
 
   return (
     <section 
-      className="bg-[var(--color-putty)] py-36 px-6 md:px-12 flex flex-col items-center border-b border-[var(--color-vellum)] w-full tech-grid-pattern min-h-screen"
+      className="bg-transparent py-36 px-6 md:px-12 flex flex-col items-center border-b border-[var(--color-vellum)] w-full tech-grid-pattern min-h-screen"
       id="credentials-section"
     >
       {/* Section Title */}

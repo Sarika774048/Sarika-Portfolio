@@ -1,10 +1,32 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import TiltCard from './TiltCard';
 
 export default function Projects({ projects }) {
+  const [isVisible, setIsVisible] = useState(false);
+  const gridRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+
+    if (gridRef.current) {
+      observer.observe(gridRef.current);
+    }
+
+    return () => {
+      if (gridRef.current) {
+        observer.unobserve(gridRef.current);
+      }
+    };
+  }, []);
+
   return (
     <section 
-      className="relative w-full py-32 px-6 md:px-12 flex flex-col items-center justify-center overflow-hidden border-b border-[var(--color-vellum)] min-h-screen bg-[#0a0a0a]"
+      className="relative w-full py-32 px-6 md:px-12 flex flex-col items-center justify-center overflow-hidden border-b border-[var(--color-vellum)] min-h-screen bg-[#0a0a0a]/92"
       id="exhibition-section"
     >
       {/* Dark tech-themed background pattern instead of landscape gallery image */}
@@ -27,18 +49,26 @@ export default function Projects({ projects }) {
       </div>
 
       {/* 3D project cards grid layout */}
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 w-full max-w-7xl justify-items-center">
+      <div 
+        ref={gridRef}
+        className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 w-full max-w-7xl justify-items-center"
+      >
         {projects.map((project, index) => (
-          <TiltCard 
+          <div
             key={index}
-            title={project.title}
-            tags={project.tags}
-            description={project.description}
-            footer={project.footer}
-            image={project.image}
-            github={project.github}
-            id={`project-card-${index + 1}`}
-          />
+            className={`reveal-item ${isVisible ? 'is-visible' : ''}`}
+            style={{ transitionDelay: `${index * 200}ms` }}
+          >
+            <TiltCard 
+              title={project.title}
+              tags={project.tags}
+              description={project.description}
+              footer={project.footer}
+              image={project.image}
+              github={project.github}
+              id={`project-card-${index + 1}`}
+            />
+          </div>
         ))}
       </div>
 

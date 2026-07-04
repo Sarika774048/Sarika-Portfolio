@@ -7,7 +7,7 @@ export default function Algorithms({ isColorful }) {
 
   return (
     <section 
-      className="bg-black text-white py-36 px-6 md:px-12 flex flex-col items-center justify-center border-b border-[var(--color-graphite)] w-full tech-grid-pattern-dark min-h-screen"
+      className="bg-black/92 text-white py-36 px-6 md:px-12 flex flex-col items-center justify-center border-b border-[var(--color-graphite)] w-full tech-grid-pattern-dark min-h-screen"
       id="algorithms-section"
     >
       {/* Section Header */}

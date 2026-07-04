@@ -1,4 +1,38 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+
+// Timeline row container that triggers scroll reveal animation
+function TimelineRow({ children, className }) {
+  const [isVisible, setIsVisible] = useState(false);
+  const rowRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+
+    if (rowRef.current) {
+      observer.observe(rowRef.current);
+    }
+
+    return () => {
+      if (rowRef.current) {
+        observer.unobserve(rowRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <div 
+      ref={rowRef}
+      className={`${className} reveal-item ${isVisible ? 'is-visible' : ''}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 // Tech-themed icons
 const JavaIcon = () => (
@@ -28,7 +62,7 @@ export default function Experience({ isColorful }) {
 
   return (
     <section 
-      className="bg-black text-white py-36 px-6 md:px-12 flex flex-col items-center justify-center border-b border-[var(--color-graphite)] w-full tech-grid-pattern-dark relative min-h-screen"
+      className="bg-black/92 text-white py-36 px-6 md:px-12 flex flex-col items-center justify-center border-b border-[var(--color-graphite)] w-full tech-grid-pattern-dark relative min-h-screen"
       id="experience-section"
     >
       {/* Background glow */}
@@ -56,7 +90,7 @@ export default function Experience({ isColorful }) {
         <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-500/80 via-purple-500/50 to-orange-500/80 hidden md:block" />
 
         {/* Timeline Row 1: Java Full Stack Training */}
-        <div className="flex flex-col md:flex-row items-stretch w-full mb-16 relative">
+        <TimelineRow className="flex flex-col md:flex-row items-stretch w-full mb-16 relative">
           {/* Timeline Dot */}
           <div className="hidden md:block">
             <TimelineDot color="bg-cyan-400" />
@@ -104,10 +138,10 @@ export default function Experience({ isColorful }) {
 
           {/* Right Empty Space for Desktop */}
           <div className="w-full md:w-1/2 pl-0 md:pl-16 hidden md:block" />
-        </div>
+        </TimelineRow>
 
         {/* Timeline Row 2: Technologies Acquired */}
-        <div className="flex flex-col md:flex-row items-stretch w-full mb-16 relative">
+        <TimelineRow className="flex flex-col md:flex-row items-stretch w-full mb-16 relative">
           {/* Timeline Dot */}
           <div className="hidden md:block">
             <TimelineDot color="bg-purple-400" />
@@ -164,10 +198,10 @@ export default function Experience({ isColorful }) {
               </div>
             </div>
           </div>
-        </div>
+        </TimelineRow>
 
         {/* Timeline Row 3: DSA Focus */}
-        <div className="flex flex-col md:flex-row items-stretch w-full relative">
+        <TimelineRow className="flex flex-col md:flex-row items-stretch w-full relative">
           {/* Timeline Dot */}
           <div className="hidden md:block">
             <TimelineDot color="bg-orange-400" />
@@ -226,7 +260,7 @@ export default function Experience({ isColorful }) {
 
           {/* Right Empty Space for Desktop */}
           <div className="w-full md:w-1/2 pl-0 md:pl-16 hidden md:block" />
-        </div>
+        </TimelineRow>
 
       </div>
     </section>
