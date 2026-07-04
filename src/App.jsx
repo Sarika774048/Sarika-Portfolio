@@ -38,7 +38,7 @@ export default function App() {
       title: "Food Delivery Application",
       tags: ["React", "Spring Boot", "MySQL"],
       description: "A service platform built using Model-View-Controller architecture, featuring restaurant indexing, active cart workflows, custom payment interfaces, real-time order tracking, and optimized search with MySQL full-text indexing for restaurant discovery.",
-      image: "https://images.unsplash.com/photo-1526367790999-0150786486a9?auto=format&fit=crop&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80",
       footer: "MODULE NO. 03",
       github: "https://github.com/Sarika774048"
     }
