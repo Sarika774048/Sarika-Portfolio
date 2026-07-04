@@ -22,7 +22,7 @@ export default function App() {
       title: "E-Commerce Application",
       tags: ["React", "Spring Boot", "MySQL"],
       description: "A highly scalable full-stack e-commerce system featuring responsive catalog routing, stateful cart pipelines, RESTful checkout APIs, and relational query optimizations using database indexing. Built with MVC architecture, Hibernate ORM, and secured JWT authentication flows.",
-      image: "https://s3-alpha.figma.com/hub/file/5112133035/eb040b37-5d27-4eea-a540-afbb95f6a5aa-cover.png",
+      image: "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=800&q=80",
       footer: "MODULE NO. 01",
       github: "https://github.com/Sarika774048"
     },
@@ -30,7 +30,7 @@ export default function App() {
       title: "E-Learning Platform",
       tags: ["React", "Spring Boot", "Hibernate"],
       description: "An online academy portal containing dynamic course scheduling, performance metrics, and responsive dashboards integrated with modular backend microservices. Features include progress tracking, quiz engines, certificate generation, and role-based access control.",
-      image: "https://www.titanui.com/wp-content/uploads/2022/01/17/E-Learning-UI-Kit-Adobe-XD.jpg",
+      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
       footer: "MODULE NO. 02",
       github: "https://github.com/Sarika774048"
     },
@@ -38,7 +38,7 @@ export default function App() {
       title: "Food Delivery Application",
       tags: ["React", "Spring Boot", "MySQL"],
       description: "A service platform built using Model-View-Controller architecture, featuring restaurant indexing, active cart workflows, custom payment interfaces, real-time order tracking, and optimized search with MySQL full-text indexing for restaurant discovery.",
-      image: "https://s3-alpha.figma.com/hub/file/4222166133/99fc3958-5452-49ee-a73f-f3dc7b8c19df-cover.png",
+      image: "https://images.unsplash.com/photo-1526367790999-0150786486a9?auto=format&fit=crop&w=800&q=80",
       footer: "MODULE NO. 03",
       github: "https://github.com/Sarika774048"
     }
