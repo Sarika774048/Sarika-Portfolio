@@ -135,11 +135,18 @@ export default function ResumeModal({ onClose, handlePrint }) {
 
             <div>
               <div className="flex justify-between items-baseline">
-                <span className="font-bold">Food Delivery Application</span>
-                <span className="text-[var(--color-graphite)]">React, Spring Boot, MySQL</span>
+                <a 
+                  href="https://github.com/Sarika774048/Mealtime" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="font-bold hover:text-cyan-600 transition-colors"
+                >
+                  Mealtime — Food Delivery App
+                </a>
+                <span className="text-[var(--color-graphite)]">Jakarta Servlets, JSP, MySQL, JDBC</span>
               </div>
               <p className="text-[11px] text-[var(--color-graphite)] mt-1">
-                Developed a restaurant catalog and shopping cart pipelines using Model-View-Controller patterns ensuring structured code scalabilities.
+                Engineered an enterprise Java EE online food delivery platform using Jakarta Servlets, JSP, MySQL, JDBC, MVC &amp; DAO patterns, HTTP Session state management, live cart CRUD, and simulated payment gateway.
               </p>
             </div>
           </div>

@@ -35,12 +35,12 @@ export default function App() {
       github: "https://github.com/Sarika774048"
     },
     {
-      title: "Food Delivery Application",
-      tags: ["React", "Spring Boot", "MySQL"],
-      description: "A service platform built using Model-View-Controller architecture, featuring restaurant indexing, active cart workflows, custom payment interfaces, real-time order tracking, and optimized search with MySQL full-text indexing for restaurant discovery.",
-      image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80",
+      title: "Mealtime — Food Delivery App",
+      tags: ["Java EE", "Jakarta Servlets", "MySQL", "JSP", "JDBC"],
+      description: "Enterprise food delivery platform built from scratch using Java 17+, Jakarta Servlets, JSP, and MySQL. Features MVC & DAO design patterns, Singleton DB Connection Helper, HTTP Session management, multi-cuisine discovery, live cart CRUD, simulated checkout, and persistent order history.",
+      image: "/FoodDelivery.png",
       footer: "MODULE NO. 03",
-      github: "https://github.com/Sarika774048"
+      github: "https://github.com/Sarika774048/Mealtime"
     }
   ];
 
